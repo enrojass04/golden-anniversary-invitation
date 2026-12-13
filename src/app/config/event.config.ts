@@ -4,7 +4,7 @@ export const EVENT_CONFIG: EventConfig = {
   couple: {
     groom: 'Erasmo Rojas',
     bride: 'María Herminda Suárez',
-    fullNames: 'Erasmo Rojas & María Herminda Suárez',
+    fullNames: 'Erasmo Rojas Y María Herminda Suárez',
   },
   celebration: {
     title: 'Bodas de Oro',
@@ -29,10 +29,10 @@ export const EVENT_CONFIG: EventConfig = {
       'Después de la ceremonia, compartiremos un momento especial para celebrar en familia. Próximamente les enviaremos los detalles de la recepción.',
   },
   welcome: {
-    message:
-      'Hay historias que se construyen día a día, con paciencia, respeto, complicidad y amor. Hoy celebramos 50 años de una historia que ha dado origen a una hermosa familia y que continúa siendo ejemplo para quienes tenemos el privilegio de compartirla.',
-    invitation:
-      'Con inmensa alegría, los invitamos a acompañarnos en este momento tan especial. Su presencia será el mejor regalo para Erasmo y María Herminda.',
+    title: 'Con todo nuestro Amor, sus hijos:',
+    children: 'Carlos, Oscar, Diana, Astrid, Edwin y Daniela:',
+    invitation: 'Los invitan a acompañarnoos en esta celebración especial.',
+    message: 'Su presencia será el mejor regalo.',
   },
   story: {
     youngImage: '/images/pareja-joven.jpg',
@@ -67,6 +67,6 @@ export const EVENT_CONFIG: EventConfig = {
   },
   footer: {
     quote:
-      'Con gratitud celebramos 50 años de una historia que continúa inspirándonos.',
+      '50 años de amor, unión y familia. Nos encantaría compartir esta celebración contigo.',
   },
 };

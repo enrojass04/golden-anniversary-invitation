@@ -5,25 +5,44 @@
   text-align: center;
   color: #4a3b2a;
 
-  &__message {
+  &__divider {
+    width: 50%;
+    height: 1px;
+    background: #c9a961;
+    margin: 0 auto 2.5rem auto; /* Añadimos espacio debajo del separador */
+  }
+
+  &__title {
     font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(1.15rem, 2.4vw, 1.5rem);
-    line-height: 1.8;
+    font-size: 1.6rem;
     font-style: italic;
-    margin: 2rem 0;
+    color: #6b5a45;
+    margin-bottom: 0.2rem; /* Espacio pequeño entre título e hijos */
+  }
+
+  &__children {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.3rem, 3vw, 1.6rem);
+    color: #3a2d1c;
+    letter-spacing: 0.05em;
+    line-height: 1.5;
+    margin-bottom: 2.5rem; /* Espacio amplio entre los hijos y la invitación */
   }
 
   &__invitation {
-    font-size: 1rem;
-    line-height: 1.8;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.25rem;
+    font-style: italic;
     color: #6b5a45;
-    margin: 2rem 0 0;
+    margin-bottom: 0.5rem; /* Espacio muy pequeño entre la invitación y el mensaje */
   }
 
-  &__divider {
-    width: 80px;
-    height: 1px;
-    background: #c9a961;
-    margin: 0 auto;
+  &__message {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.25rem;
+    font-style: italic;
+    color: #6b5a45;
+    line-height: 1.6;
+    /* Al no tener margin-bottom, el siguiente elemento no estará tan separado */
   }
 }

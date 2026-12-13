@@ -38,8 +38,10 @@ export interface EventConfig {
   ceremony: EventLocation & { time: string };
   reception: ReceptionInfo;
   welcome: {
-    message: string;
+    title: string;
+    children: string;
     invitation: string;
+    message: string;
   };
   story: {
     youngImage: string;
