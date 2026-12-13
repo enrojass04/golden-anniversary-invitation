@@ -1,0 +1,14 @@
+<button
+  type="button"
+  class="music-btn"
+  [class.music-btn--playing]="playing"
+  (click)="toggle()"
+  [attr.aria-label]="playing ? 'Pausar música' : 'Reproducir música'"
+  [attr.title]="title"
+>
+  <span aria-hidden="true">{{ playing ? '❚❚' : '♪' }}</span>
+</button>
+
+@if (error) {
+  <p class="music-error">{{ error }}</p>
+}

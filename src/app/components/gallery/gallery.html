@@ -1,0 +1,19 @@
+<section class="gallery" id="galeria">
+  <h2 class="section-title">Momentos</h2>
+  <div class="gallery__grid">
+    <button
+      *ngFor="let img of images"
+      type="button"
+      class="gallery__item"
+      (click)="open(img)"
+      [attr.aria-label]="'Ampliar ' + img.alt"
+    >
+      <img [src]="img.src" [alt]="img.alt" loading="lazy" />
+    </button>
+  </div>
+
+  <div *ngIf="active" class="gallery__lightbox" (click)="close()">
+    <img [src]="active.src" [alt]="active.alt" />
+    <button type="button" class="gallery__close" (click)="close()" aria-label="Cerrar">×</button>
+  </div>
+</section>

@@ -1,0 +1,26 @@
+<!-- Panel de administrador: Solo visible si la URL tiene ?admin=true -->
+@if (isAdmin) {
+  <app-link-generator />
+}
+
+<app-hero
+  [guestName]="invitation.guestName"
+  (open)="openInvitation()"
+/>
+
+@if (opened) {
+  <main>
+    <app-welcome />
+    <app-story />
+    <app-gallery />
+    <app-event-details />
+    <app-countdown />
+    <app-rsvp
+      [guestName]="invitation.guestName"
+      [maxSeats]="invitation.seats"
+    />
+    <app-footer />
+  </main>
+}
+
+<app-music-player />

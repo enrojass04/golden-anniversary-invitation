@@ -1,0 +1,27 @@
+<div class="admin-panel">
+  <h2>🔗 Generador de Invitaciones</h2>
+  <p>Crea enlaces personalizados para enviar por WhatsApp.</p>
+  
+  <div class="form-group">
+    <label>Nombre del invitado o familia:</label>
+    <input type="text" [(ngModel)]="guestName" placeholder="Ej: Familia Rojas" />
+  </div>
+  
+  <div class="form-group">
+    <label>Cupos permitidos:</label>
+    <input type="number" [(ngModel)]="seats" min="1" max="20" />
+  </div>
+
+  <button (click)="generateLink()" class="btn-generate">Generar Enlace</button>
+
+  @if (generatedLink) {
+    <div class="result">
+      <p>Enlace generado:</p>
+      <input type="text" [value]="generatedLink" readonly #linkInput />
+      <button (click)="copyLink(linkInput)">Copiar Enlace</button>
+      <p class="hint">Mensaje sugerido para WhatsApp:<br> 
+        "¡Hola! Los esperamos en nuestras Bodas de Oro. Aquí su invitación: {{ generatedLink }}"
+      </p>
+    </div>
+  }
+</div>

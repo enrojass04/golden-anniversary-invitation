@@ -1,0 +1,75 @@
+<section class="rsvp" id="rsvp">
+  <h2 class="section-title">Confirmación de asistencia</h2>
+
+  <!-- PANTALLA DE AGRADECIMIENTO -->
+  <div *ngIf="submitted" id="rsvp-result" class="rsvp__result" [class.rsvp__result--error]="isError">
+    <div class="rsvp__result-icon">{{ isError ? '✕' : '✓' }}</div>
+    <h3>{{ isError ? 'Ocurrió un problema' : '¡Muchas gracias!' }}</h3>
+    <p>{{ submitMessage }}</p>
+    <button *ngIf="isError" type="button" class="rsvp__btn rsvp__btn--outline" (click)="resetForm()">
+      Intentar de nuevo
+    </button>
+  </div>
+
+  <!-- FORMULARIO -->
+  <form *ngIf="!submitted" [formGroup]="form" (ngSubmit)="onSubmit()" class="rsvp__form">
+    
+    <!-- Nombre de la invitación (solo lectura) -->
+    <div class="rsvp__group">
+      <label>Invitación a nombre de:</label>
+      <input type="text" class="rsvp__input rsvp__input--readonly" [value]="guestName" readonly />
+    </div>
+
+    <!-- Asistencia -->
+    <div class="rsvp__group">
+      <label>¿Nos acompañarás?</label>
+      <div class="rsvp__radio-group">
+        <label class="rsvp__radio" [class.rsvp__radio--active]="attendance === 'yes'">
+          <input type="radio" value="yes" formControlName="attendance" (change)="setAttendance('yes')" />
+          <span>Sí, asistiré</span>
+        </label>
+        <label class="rsvp__radio" [class.rsvp__radio--active]="attendance === 'no'">
+          <input type="radio" value="no" formControlName="attendance" (change)="setAttendance('no')" />
+          <span>No podré acompañarlos</span>
+        </label>
+      </div>
+    </div>
+
+    <!-- Cantidad de asistentes y Nombres (Solo si asiste) -->
+    <ng-container *ngIf="attendance === 'yes'">
+      <div class="rsvp__group">
+        <label for="seats">Cantidad de asistentes (Máximo: {{ maxSeats }})</label>
+        <select id="seats" formControlName="seats" class="rsvp__input">
+          <option *ngFor="let n of [].constructor(maxSeats); let i = index" [value]="i + 1">
+            {{ i + 1 }} {{ i === 0 ? 'persona' : 'personas' }}
+          </option>
+        </select>
+        <p class="rsvp__error" *ngIf="form.get('seats')?.hasError('maxSeatsExceeded')">
+          El límite de cupos para esta invitación es {{ maxSeats }}.
+        </p>
+      </div>
+
+      <div class="rsvp__group" formArrayName="attendees">
+        <label>Nombre completo de los asistentes:</label>
+        <div *ngFor="let ctrl of attendees.controls; let i = index" [formGroupName]="i" class="rsvp__attendee-row">
+          <span class="rsvp__attendee-num">{{ i + 1 }}.</span>
+          <input type="text" formControlName="name" class="rsvp__input" placeholder="Nombre y apellido" />
+        </div>
+        <p class="rsvp__error" *ngIf="form.hasError('emptyAttendeeName') && form.touched">
+          Por favor, escribe el nombre de todos los asistentes.
+        </p>
+      </div>
+    </ng-container>
+
+    <!-- Mensaje opcional -->
+    <div class="rsvp__group">
+      <label for="message">Mensaje para los homenajeados (opcional)</label>
+      <textarea id="message" formControlName="message" class="rsvp__input rsvp__textarea" rows="3" placeholder="Dedica unas palabras..."></textarea>
+    </div>
+
+    <!-- Botón de envío -->
+    <button type="submit" class="rsvp__btn" [disabled]="submitting">
+      {{ submitting ? 'Enviando...' : 'Enviar confirmación' }}
+    </button>
+  </form>
+</section>

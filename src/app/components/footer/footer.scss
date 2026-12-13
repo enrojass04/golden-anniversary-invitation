@@ -1,0 +1,28 @@
+.footer {
+  text-align: center;
+  padding: 4rem 1.5rem 3rem;
+  background: linear-gradient(180deg, #fdf8ef 0%, #f4e9d2 100%);
+  color: #4a3b2a;
+  &__quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1.15rem;
+    max-width: 620px;
+    margin: 0 auto 1.5rem;
+    line-height: 1.7;
+  }
+  &__names {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    letter-spacing: .1em;
+    margin: 0 0 .35rem;
+    color: #3a2d1c;
+  }
+  &__date {
+    font-size: .8rem;
+    letter-spacing: .25em;
+    text-transform: uppercase;
+    color: #a8894a;
+    margin: 0;
+  }
+}

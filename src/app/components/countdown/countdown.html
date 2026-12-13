@@ -1,0 +1,28 @@
+<section class="countdown">
+  <h2 class="section-title">Cuenta regresiva</h2>
+  
+  @if (!remaining.finished) {
+    <div class="countdown__grid">
+      <div class="countdown__unit">
+        <span class="countdown__num">{{ remaining.days }}</span>
+        <span class="countdown__label">Días</span>
+      </div>
+      <div class="countdown__unit">
+        <span class="countdown__num">{{ remaining.hours }}</span>
+        <span class="countdown__label">Horas</span>
+      </div>
+      <div class="countdown__unit">
+        <span class="countdown__num">{{ remaining.minutes }}</span>
+        <span class="countdown__label">Minutos</span>
+      </div>
+      <div class="countdown__unit">
+        <span class="countdown__num">{{ remaining.seconds }}</span>
+        <span class="countdown__label">Segundos</span>
+      </div>
+    </div>
+  }
+
+  @if (remaining.finished) {
+    <p class="countdown__done">¡Hoy es el gran día!</p>
+  }
+</section>

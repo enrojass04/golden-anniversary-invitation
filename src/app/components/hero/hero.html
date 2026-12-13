@@ -1,0 +1,18 @@
+<section class="hero" id="portada">
+  <div class="hero__overlay"></div>
+  <img
+    class="hero__image"
+    [src]="config.heroImage.src"
+    [alt]="config.heroImage.alt"
+  />
+  <div class="hero__content">
+    <span class="hero__years">{{ config.celebration.years }} años</span>
+    <h1 class="hero__title">{{ config.celebration.title }}</h1>
+    <p class="hero__names">{{ config.couple.fullNames }}</p>
+    <p class="hero__date">{{ config.date.display }}</p>
+    <p class="hero__guest">Invitación para: <strong>{{ guestName }}</strong></p>
+    <button type="button" class="hero__btn" (click)="onOpen()">
+      Abrir invitación
+    </button>
+  </div>
+</section>

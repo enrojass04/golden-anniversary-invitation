@@ -1,0 +1,19 @@
+<section class="story" id="historia">
+  <h2 class="section-title">Nuestra historia</h2>
+  <div class="story__grid">
+    <figure class="story__figure">
+      <img [src]="config.story.youngImage" [alt]="config.story.youngAlt" loading="lazy" />
+      <figcaption>Los primeros años</figcaption>
+    </figure>
+    <div class="story__text">
+      <p>{{ config.story.text }}</p>
+    </div>
+    <figure class="story__figure">
+      <img [src]="config.story.currentImage" [alt]="config.story.currentAlt" loading="lazy" />
+      <figcaption>Hoy</figcaption>
+    </figure>
+    <div class="story__text">
+      <p>{{ config.story.recognition }}</p>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,29 @@
+.welcome {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 5rem 1.5rem;
+  text-align: center;
+  color: #4a3b2a;
+
+  &__message {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.15rem, 2.4vw, 1.5rem);
+    line-height: 1.8;
+    font-style: italic;
+    margin: 2rem 0;
+  }
+
+  &__invitation {
+    font-size: 1rem;
+    line-height: 1.8;
+    color: #6b5a45;
+    margin: 2rem 0 0;
+  }
+
+  &__divider {
+    width: 80px;
+    height: 1px;
+    background: #c9a961;
+    margin: 0 auto;
+  }
+}
