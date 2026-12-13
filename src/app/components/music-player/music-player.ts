@@ -1,4 +1,4 @@
-import { Component, OnDestroy, inject, PLATFORM_ID } from '@angular/core';
+import { Component, OnDestroy, inject, PLATFORM_ID, Input } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { EVENT_CONFIG } from '../../config/event.config';
 
@@ -11,13 +11,23 @@ import { EVENT_CONFIG } from '../../config/event.config';
 export class MusicPlayerComponent implements OnDestroy {
   private platformId = inject(PLATFORM_ID);
   private audio: HTMLAudioElement | null = null;
+  
+  // Recibimos la orden desde App
+  @Input() set playCommand(value: boolean) {
+    if (value) {
+      this.playMusic();
+    }
+  }
+
   readonly title = EVENT_CONFIG.music.title;
   readonly src = EVENT_CONFIG.music.src;
   playing = false;
   error: string | null = null;
 
-  toggle(): void {
+  // Método para reproducir (usado internamente y por el Input)
+  public playMusic(): void {
     if (!isPlatformBrowser(this.platformId)) return;
+    
     if (!this.audio) {
       try {
         this.audio = new Audio(this.src);
@@ -31,13 +41,31 @@ export class MusicPlayerComponent implements OnDestroy {
         return;
       }
     }
+    
+    if (!this.playing) {
+      this.audio.play()
+        .then(() => { 
+          this.playing = true; 
+          this.error = null; 
+        })
+        .catch(() => { 
+          this.error = 'No se pudo reproducir la música.'; 
+        });
+    }
+  }
+
+  toggle(): void {
+    if (!isPlatformBrowser(this.platformId)) return;
+    if (!this.audio) {
+      this.playMusic();
+      return;
+    }
+
     if (this.playing) {
       this.audio.pause();
       this.playing = false;
     } else {
-      this.audio.play()
-        .then(() => { this.playing = true; this.error = null; })
-        .catch(() => { this.error = 'No se pudo reproducir la música.'; });
+      this.playMusic();
     }
   }
 

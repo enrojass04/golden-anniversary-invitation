@@ -38,6 +38,7 @@ export class App {
   invitation: InvitationData = this.invitationService.getInvitation();
   opened = false;
   isAdmin = false; // <-- Nueva variable para el administrador
+   playMusicNow = false; 
 
   constructor() {
     // Verificamos si la URL tiene el parámetro ?admin=true
@@ -51,6 +52,7 @@ export class App {
 
   openInvitation(): void {
     this.opened = true;
+    this.playMusicNow = true; 
     if (isPlatformBrowser(this.platformId)) {
       requestAnimationFrame(() => {
         document.getElementById('bienvenida')?.scrollIntoView({ behavior: 'smooth' });
