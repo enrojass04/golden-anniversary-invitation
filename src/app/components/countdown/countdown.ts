@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit, inject, PLATFORM_ID } from '@angular/core';
+import { Component, OnDestroy, OnInit, inject, PLATFORM_ID, signal } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { EVENT_CONFIG } from '../../config/event.config';
 
@@ -21,13 +21,17 @@ export class CountdownComponent implements OnInit, OnDestroy {
   private intervalId: ReturnType<typeof setInterval> | null = null;
   private readonly target = new Date(EVENT_CONFIG.date.iso).getTime();
 
-  remaining: Remaining = {
+  // Usamos un Signal para que Angular reaccione automáticamente a los cambios
+  remaining = signal<Remaining>({
     days: 0, hours: 0, minutes: 0, seconds: 0, finished: false,
-  };
+  });
 
   ngOnInit(): void {
     if (!isPlatformBrowser(this.platformId)) return;
+    
+    // Ejecutamos inmediatamente
     this.tick();
+    // Actualizamos cada segundo
     this.intervalId = setInterval(() => this.tick(), 1000);
   }
 
@@ -39,22 +43,25 @@ export class CountdownComponent implements OnInit, OnDestroy {
   }
 
   private tick(): void {
-    const diff = this.target - Date.now();
+    const now = new Date().getTime();
+    const diff = this.target - now;
+
     if (diff <= 0) {
-      this.remaining = { days: 0, hours: 0, minutes: 0, seconds: 0, finished: true };
+      // Actualizamos la señal
+      this.remaining.set({ days: 0, hours: 0, minutes: 0, seconds: 0, finished: true });
       if (this.intervalId !== null) {
         clearInterval(this.intervalId);
         this.intervalId = null;
       }
       return;
     }
-    const s = Math.floor(diff / 1000);
-    this.remaining = {
-      days: Math.floor(s / 86400),
-      hours: Math.floor((s % 86400) / 3600),
-      minutes: Math.floor((s % 3600) / 60),
-      seconds: s % 60,
-      finished: false,
-    };
+
+    const seconds = Math.floor((diff / 1000) % 60);
+    const minutes = Math.floor((diff / (1000 * 60)) % 60);
+    const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+
+    // Actualizamos la señal, lo que obliga a Angular a refrescar el HTML
+    this.remaining.set({ days, hours, minutes, seconds, finished: false });
   }
 }
