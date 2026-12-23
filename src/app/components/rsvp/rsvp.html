@@ -35,32 +35,6 @@
       </div>
     </div>
 
-    <!-- Cantidad de asistentes y Nombres (Solo si asiste) -->
-    <ng-container *ngIf="attendance === 'yes'">
-      <div class="rsvp__group">
-        <label for="seats">Cantidad de asistentes (Máximo: {{ maxSeats }})</label>
-        <select id="seats" formControlName="seats" class="rsvp__input">
-          <option *ngFor="let n of [].constructor(maxSeats); let i = index" [value]="i + 1">
-            {{ i + 1 }} {{ i === 0 ? 'persona' : 'personas' }}
-          </option>
-        </select>
-        <p class="rsvp__error" *ngIf="form.get('seats')?.hasError('maxSeatsExceeded')">
-          El límite de cupos para esta invitación es {{ maxSeats }}.
-        </p>
-      </div>
-
-      <div class="rsvp__group" formArrayName="attendees">
-        <label>Nombre completo de los asistentes:</label>
-        <div *ngFor="let ctrl of attendees.controls; let i = index" [formGroupName]="i" class="rsvp__attendee-row">
-          <span class="rsvp__attendee-num">{{ i + 1 }}.</span>
-          <input type="text" formControlName="name" class="rsvp__input" placeholder="Nombre y apellido" />
-        </div>
-        <p class="rsvp__error" *ngIf="form.hasError('emptyAttendeeName') && form.touched">
-          Por favor, escribe el nombre de todos los asistentes.
-        </p>
-      </div>
-    </ng-container>
-
     <!-- Mensaje opcional -->
     <div class="rsvp__group">
       <label for="message">Mensaje para los homenajeados (opcional)</label>
