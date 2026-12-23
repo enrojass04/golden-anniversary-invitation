@@ -24,9 +24,11 @@ export const EVENT_CONFIG: EventConfig = {
     mapsQuery: 'Catedral+de+Santiago+Apostol,+Carrera+99+%2319-43,+Colombia',
   },
   reception: {
-    confirmed: false,
-    pendingMessage:
-      'Después de la ceremonia, compartiremos un momento especial para celebrar en familia. Próximamente les enviaremos los detalles de la recepción.',
+    name: 'Salón Comunal Conjunto Residencial Hayuelos Reservados 1',
+    address: 'Cra 96F #23A-60, Fontibón, Bogotá D.C.',
+    time: 'Después de la ceremonia',
+    mapsQuery:
+      'Salón+Comunal+Conjunto+Residencial+Hayuelos+Reservados+1,+Cra+96F+%2323A-60,+Fontibón,+Bogotá',
   },
   welcome: {
     title: 'Con todo nuestro Amor, sus hijos:',

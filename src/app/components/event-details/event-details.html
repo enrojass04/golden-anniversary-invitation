@@ -1,30 +1,23 @@
-<section class="details" id="ceremonia">
-  <h2 class="section-title">Ceremonia religiosa</h2>
+<section class="details" id="event-details">
+  <h2 class="title__card--ceremony">Ceremonia religiosa</h2>
   <article class="details__card">
     <p class="details__date">{{ config.date.longDisplay }}</p>
     <p class="details__time">{{ config.ceremony.time }}</p>
     <h3 class="details__place">{{ config.ceremony.name }}</h3>
     <p class="details__address">{{ config.ceremony.address }}</p>
-    <button type="button" class="details__btn" (click)="openMaps()">Cómo llegar</button>
+    <button type="button" class="details__btn" (click)="openMaps('ceremony')">
+      Cómo llegar
+    </button>
   </article>
 
-  <article class="details__card details__card--reception" id="recepcion">
-    <h3 class="details__place">Recepción</h3>
-    
-    @if (!config.reception.confirmed) {
-      <p class="details__pending">
-        {{ config.reception.pendingMessage }}
-      </p>
-    } @else {
-      @if (config.reception.time) {
-        <p class="details__time">{{ config.reception.time }}</p>
-      }
-      @if (config.reception.name) {
-        <p class="details__place">{{ config.reception.name }}</p>
-      }
-      @if (config.reception.address) {
-        <p class="details__address">{{ config.reception.address }}</p>
-      }
-    }
+  <h2 class="title__card--reception">Recepción</h2>
+  <article class="details__card">
+    <p class="details__date">{{ config.date.longDisplay }}</p>
+    <p class="details__time">{{ config.reception.time }}</p>
+    <h3 class="details__place">{{ config.reception.name }}</h3>
+    <p class="details__address">{{ config.reception.address }}</p>
+    <button type="button" class="details__btn" (click)="openMaps('reception')">
+      Cómo llegar
+    </button>
   </article>
 </section>

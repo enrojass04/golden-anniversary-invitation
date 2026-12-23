@@ -10,10 +10,6 @@
     padding: 2.5rem 1.5rem;
     margin-top: 2rem;
     box-shadow: 0 8px 24px rgba(74, 59, 42, 0.08);
-
-    &--reception {
-      background: #faf3e6;
-    }
   }
 
   &__date {
@@ -44,14 +40,6 @@
     margin: 0.25rem 0 1.5rem;
   }
 
-  &__pending {
-    font-size: 1rem;
-    line-height: 1.8;
-    color: #6b5a45;
-    font-style: italic;
-    margin: 1rem 0 0;
-  }
-
   &__btn {
     background: #c9a961;
     color: #fdf8ef;
@@ -65,5 +53,18 @@
 
     &:hover,
     &:focus-visible { background: #a8894a; outline: none; }
+  }
+}
+
+/* Títulos de las tarjetas */
+.title__card {
+  &--ceremony,
+  &--reception {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.75rem;
+    font-weight: 600;
+    color: #4a3b2a;
+    margin: 3rem 0 0;
+    text-align: center;
   }
 }

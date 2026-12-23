@@ -4,15 +4,6 @@ export interface EventLocation {
   mapsQuery: string;
 }
 
-export interface ReceptionInfo {
-  confirmed: boolean;
-  name?: string;
-  address?: string;
-  time?: string;
-  mapsQuery?: string;
-  pendingMessage: string;
-}
-
 export interface GalleryImage {
   src: string;
   alt: string;
@@ -36,7 +27,7 @@ export interface EventConfig {
     time: string;
   };
   ceremony: EventLocation & { time: string };
-  reception: ReceptionInfo;
+  reception: EventLocation & { time: string };
   welcome: {
     title: string;
     children: string;
