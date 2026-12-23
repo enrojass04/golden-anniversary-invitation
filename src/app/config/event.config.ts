@@ -52,8 +52,8 @@ export const EVENT_CONFIG: EventConfig = {
   },
   gallery: [
     { src: '/images/galeria-02.png', alt: 'Momento familiar' },
-    { src: '/images/galeria-03.jpg', alt: 'Recuerdo importante' },
-    { src: '/images/galeria-04.jpg', alt: 'Celebración en familia' },
+    { src: '/images/galeria-02.png', alt: 'Recuerdo importante' },
+    { src: '/images/galeria-02.png', alt: 'Celebración en familia' },
   ],
   music: {
     src: '/music/cancion.mp3',
