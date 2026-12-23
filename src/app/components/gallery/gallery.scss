@@ -4,6 +4,13 @@
   padding: 5rem 1.5rem;
   text-align: center;
 
+  &__divider {
+    width: 80%;
+    height: 1px;
+    background: #c9a961;
+    margin: 0 auto 3rem auto; 
+  }
+
   &__grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));

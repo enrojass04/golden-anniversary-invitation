@@ -37,7 +37,7 @@ export const EVENT_CONFIG: EventConfig = {
   story: {
     youngImage: '/images/pareja-joven.png',
     youngAlt: 'Erasmo y María Herminda en sus primeros años',
-    currentImage: '/images/pareja-actual.jpg',
+    currentImage: '/images/pareja-actual.png',
     currentAlt: 'Erasmo y María Herminda en la actualidad',
     text:
       'Hace cincuenta años, dos corazones decidieron unir sus caminos. Desde entonces, han construido una historia de amor, trabajo y fe, sembrando valores y creando una familia que hoy celebra con orgullo su legado.',
@@ -49,12 +49,9 @@ export const EVENT_CONFIG: EventConfig = {
     alt: 'Erasmo Rojas y María Herminda Suárez',
   },
   gallery: [
-    { src: '/images/galeria-01.jpeg', alt: 'La pareja en su juventud' },
-    { src: '/images/galeria-02.jpeg', alt: 'Momento familiar' },
+    { src: '/images/galeria-02.png', alt: 'Momento familiar' },
     { src: '/images/galeria-03.jpg', alt: 'Recuerdo importante' },
     { src: '/images/galeria-04.jpg', alt: 'Celebración en familia' },
-    { src: '/images/galeria-05.jpg', alt: 'La pareja en la actualidad' },
-    { src: '/images/galeria-06.jpg', alt: 'Momentos compartidos' },
   ],
   music: {
     src: '/music/cancion.mp3',
