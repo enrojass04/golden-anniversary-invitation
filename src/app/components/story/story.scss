@@ -1,8 +1,15 @@
 .story {
   max-width: 1000px;
   margin: 0 auto;
-  padding: 5rem 1.5rem;
+  padding: 2.5rem 1.5rem;
   text-align: center;
+
+  &__divider {
+    width: 80%;
+    height: 1px;
+    background: #c9a961;
+    margin: 0 auto 3rem auto; 
+  }
 
   &__grid {
     display: grid;

@@ -35,7 +35,7 @@ export const EVENT_CONFIG: EventConfig = {
     message: 'Su presencia será el mejor regalo.',
   },
   story: {
-    youngImage: '/images/pareja-joven.jpg',
+    youngImage: '/images/pareja-joven.png',
     youngAlt: 'Erasmo y María Herminda en sus primeros años',
     currentImage: '/images/pareja-actual.jpg',
     currentAlt: 'Erasmo y María Herminda en la actualidad',
