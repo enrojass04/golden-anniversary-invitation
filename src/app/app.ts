@@ -6,7 +6,6 @@ import { StoryComponent } from './components/story/story';
 import { GalleryComponent } from './components/gallery/gallery';
 import { EventDetailsComponent } from './components/event-details/event-details';
 import { CountdownComponent } from './components/countdown/countdown';
-import { RsvpComponent } from './components/rsvp/rsvp';
 import { MusicPlayerComponent } from './components/music-player/music-player';
 import { FooterComponent } from './components/footer/footer';
 import { LinkGeneratorComponent } from './components/link-generator/link-generator';
@@ -23,7 +22,6 @@ import { InvitationData } from './models/invitation.model';
     GalleryComponent,
     EventDetailsComponent, 
     CountdownComponent, 
-    RsvpComponent,
     MusicPlayerComponent, 
     FooterComponent,
     LinkGeneratorComponent // <-- Agregado aquí

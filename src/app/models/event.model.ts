@@ -51,10 +51,9 @@ export interface EventConfig {
     src: string;
     title: string;
   };
-  rsvp: {
+  invitation: {
     defaultGuestName: string;
     defaultSeats: number;
-    whatsappContact: string;
   };
   footer: {
     quote: string;

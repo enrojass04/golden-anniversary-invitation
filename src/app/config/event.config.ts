@@ -60,10 +60,9 @@ export const EVENT_CONFIG: EventConfig = {
     src: '/music/cancion.mp3',
     title: 'Nuestra canción',
   },
-  rsvp: {
+  invitation: {
     defaultGuestName: 'Familia invitada',
     defaultSeats: 4,
-    whatsappContact: '',
   },
   footer: {
     quote:

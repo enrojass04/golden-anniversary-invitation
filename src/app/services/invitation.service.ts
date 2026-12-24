@@ -14,8 +14,8 @@ export class InvitationService {
   getInvitation(): InvitationData {
     if (!isPlatformBrowser(this.platformId)) {
       return {
-        guestName: EVENT_CONFIG.rsvp.defaultGuestName,
-        seats: EVENT_CONFIG.rsvp.defaultSeats,
+        guestName: EVENT_CONFIG.invitation.defaultGuestName,
+        seats: EVENT_CONFIG.invitation.defaultSeats,
       };
     }
 
@@ -26,9 +26,9 @@ export class InvitationService {
     const guestName =
       rawGuest && rawGuest.trim().length > 0
         ? decodeURIComponent(rawGuest.trim())
-        : EVENT_CONFIG.rsvp.defaultGuestName;
+        : EVENT_CONFIG.invitation.defaultGuestName;
 
-    let seats = EVENT_CONFIG.rsvp.defaultSeats;
+    let seats = EVENT_CONFIG.invitation.defaultSeats;
     if (rawSeats) {
       const parsed = parseInt(rawSeats, 10);
       if (!isNaN(parsed) && parsed > 0) {
