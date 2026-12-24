@@ -27,6 +27,8 @@ export class LinkGeneratorComponent {
       input.select();
       document.execCommand('copy');
       alert('¡Enlace copiado al portapapeles!');
+      this.guestName = '';
+      this.generatedLink = '';
     }
   }
 }
