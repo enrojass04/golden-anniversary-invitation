@@ -53,7 +53,6 @@ export interface EventConfig {
   };
   invitation: {
     defaultGuestName: string;
-    defaultSeats: number;
   };
   footer: {
     quote: string;

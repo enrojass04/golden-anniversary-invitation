@@ -19,13 +19,13 @@ export const EVENT_CONFIG: EventConfig = {
   },
   ceremony: {
     name: 'Catedral de Santiago Apóstol',
-    address: 'Carrera 99 #19-43, Colombia',
+    address: 'Carrera 99 #19-43 Fontibón, Bogotá D.C.',
     time: '12:00 del mediodía',
     mapsQuery: 'Catedral+de+Santiago+Apostol,+Carrera+99+%2319-43,+Colombia',
   },
   reception: {
     name: 'Salón Comunal Conjunto Residencial Hayuelos Reservados 1',
-    address: 'Cra 96F #23A-60, Fontibón, Bogotá D.C.',
+    address: 'Cra 96F #23A-60 Fontibón, Bogotá D.C.',
     time: 'Después de la ceremonia',
     mapsQuery:
       'Salón+Comunal+Conjunto+Residencial+Hayuelos+Reservados+1,+Cra+96F+%2323A-60,+Fontibón,+Bogotá',
@@ -33,7 +33,7 @@ export const EVENT_CONFIG: EventConfig = {
   welcome: {
     title: 'Con todo nuestro Amor, sus hijos:',
     children: 'Carlos, Oscar, Diana, Astrid, Edwin y Daniela:',
-    invitation: 'Los invitan a acompañarnoos en esta celebración especial.',
+    invitation: 'Los invitan a acompañarnos en esta celebración especial.',
     message: 'Su presencia será el mejor regalo.',
   },
   story: {
@@ -62,7 +62,6 @@ export const EVENT_CONFIG: EventConfig = {
   },
   invitation: {
     defaultGuestName: 'Familia invitada',
-    defaultSeats: 4,
   },
   footer: {
     quote:

@@ -12,14 +12,13 @@ import { FormsModule } from '@angular/forms';
 export class LinkGeneratorComponent {
   private platformId = inject(PLATFORM_ID);
   guestName = '';
-  seats = 2;
   generatedLink = '';
 
   generateLink(): void {
-    if (!this.guestName || this.seats < 1) return;
+    if (!this.guestName.trim()) return;
     if (isPlatformBrowser(this.platformId)) {
       const baseUrl = window.location.origin + window.location.pathname;
-      this.generatedLink = `${baseUrl}?invitado=${encodeURIComponent(this.guestName)}&cupos=${this.seats}`;
+      this.generatedLink = `${baseUrl}?invitado=${encodeURIComponent(this.guestName.trim())}`;
     }
   }
 
