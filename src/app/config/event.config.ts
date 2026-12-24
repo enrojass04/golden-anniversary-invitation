@@ -51,10 +51,14 @@ export const EVENT_CONFIG: EventConfig = {
     alt: 'Erasmo Rojas y María Herminda Suárez',
   },
   gallery: [
-    { src: '/images/galeria-02.png', alt: 'Momento familiar' },
+    { src: '/images/galeria-01.png', alt: 'Momento familiar' },
     { src: '/images/galeria-02.png', alt: 'Recuerdo importante' },
-    { src: '/images/galeria-02.png', alt: 'Celebración en familia' },
-    { src: '/images/galeria-02.png', alt: 'Momento especial' },
+    { src: '/images/galeria-03.png', alt: 'Celebración en familia' },
+    { src: '/images/galeria-04.png', alt: 'Momento especial' },
+    { src: '/images/galeria-05.png', alt: 'Momento especial' },
+    { src: '/images/galeria-06.png', alt: 'Momento especial' },
+    { src: '/images/galeria-07.png', alt: 'Momento especial' },
+    { src: '/images/galeria-08.png', alt: 'Momento especial' },
   ],
   music: {
     src: '/music/cancion.mp3',
